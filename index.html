@@ -14,9 +14,41 @@ header{background:linear-gradient(110deg,#102b43 0%,#1b3d58 65%,#294e62 100%);co
 @media(max-width:700px){.copyright-strip{padding:6px 12px 0;font-size:9px}}
 @media print{@page{size:landscape;margin:7mm}body{background:white;font-size:9px}header,.copyright-strip,.no-print,.toast{display:none!important}.wrap{padding:0;max-width:none}.panel{border:0;padding:0;margin:0 0 8px;box-shadow:none}.risk-table{min-width:0;width:100%;font-size:6.5px}.risk-table th,.risk-table td{padding:3px;position:static}.risk-table input,.risk-table textarea,.risk-table select{border:0;padding:1px;font-size:6.5px;min-width:0}.heading h1{font-size:16px}}
 </style>
+<style>
+#loginScreen{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#102b43,#294e62)}
+.login-card{width:min(420px,100%);background:#fff;border-radius:18px;padding:30px;box-shadow:0 20px 60px rgba(0,0,0,.24)}
+.login-card h1{margin:0 0 6px;color:#142f49;font-size:23px}.login-card p{margin:0 0 22px;color:#71808b;font-size:13px}
+.login-card label{display:block;font-size:12px;font-weight:750;color:#52616c;margin:14px 0 6px}.login-card input{width:100%;padding:12px;border:1px solid #d3dde2;border-radius:10px}
+.login-card button{width:100%;margin-top:20px}.login-error{color:#a33;font-size:12px;margin-top:10px;min-height:18px}
+#logoutBtn{display:none;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);padding:8px 12px;font-size:11px}
+body.logged-in #logoutBtn{display:inline-block}
+</style>
+<div id="loginScreen">
+ <form class="login-card" id="loginForm">
+  <h1>Risk Register Builder</h1><p>Silakan login untuk melanjutkan ke aplikasi.</p>
+  <label for="loginUsername">Username</label><input id="loginUsername" autocomplete="username" required>
+  <label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required>
+  <button class="primary" type="submit">Login</button><div class="login-error" id="loginError" role="alert"></div>
+ </form>
+</div>
+<script>
+(function(){
+ const USER='Registerunit', PASS='NF2027$';
+ const screen=document.getElementById('loginScreen');
+ document.getElementById('loginForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const u=document.getElementById('loginUsername').value;
+  const p=document.getElementById('loginPassword').value;
+  if(u===USER && p===PASS){screen.style.display='none';document.body.classList.add('logged-in');document.getElementById('loginError').textContent='';}
+  else{document.getElementById('loginError').textContent='Username atau password tidak sesuai.';document.getElementById('loginPassword').value='';}
+ });
+ document.getElementById('logoutBtn').addEventListener('click',function(){location.reload();});
+})();
+</script>
+
 </head>
 <body>
-<header><div class="brand"><span>RISK REGISTER BUILDER<small>AI-ASSISTED HOSPITAL RISK REGISTER</small></span></div><span class="badge" style="background:rgba(231,238,232,.14);color:#e6eee8;border:1px solid rgba(255,255,255,.2)">NF · UNIT TOOL</span></header>
+<header><div class="brand"><span>RISK REGISTER BUILDER<small>AI-ASSISTED HOSPITAL RISK REGISTER</small></span></div><span class="badge" style="background:rgba(231,238,232,.14);color:#e6eee8;border:1px solid rgba(255,255,255,.2)">NF · UNIT TOOL</span><button id="logoutBtn" type="button">Logout</button></header>
 <div class="copyright-strip">© nurulfithriati@2026</div>
 <main id="app"><div class="wrap">
  <div class="heading"><div><h1>Penyusunan Risk Register Unit</h1><p>Susun usulan risiko berdasarkan sasaran dan proses bisnis unit, validasi dalam satu tabel, lalu simpan dan ekspor hasilnya.</p></div><div class="toolbar no-print"><button class="secondary" id="exportBtn">Ekspor Worksheet Excel</button><button class="secondary" id="printBtn">Cetak Risk Register</button></div></div>
@@ -73,7 +105,7 @@ const $=id=>document.getElementById(id);
 const blank=()=>({users:[{username:'admin',password:'admin123',name:'Administrator',role:'Administrator'}],contexts:{},risks:[],thresholds:{low:4,med:9,high:16}});
 let db;try{db=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){db=blank()}
 if(!db.users)db.users=blank().users;if(!db.contexts)db.contexts={};if(!db.risks)db.risks=[];if(!db.thresholds)db.thresholds=blank().thresholds;
-let promptText='',rows=[],activeUnit='';
+let promptText='',rows=[];
 const fields=['no','code','statement','category','cause','factor','impactText','control','effect','likelihood','impact','score','level','mitigation','pic','target'];
 const labels=['No','Kode Risiko','Pernyataan Risiko','Kategori Risiko','Penyebab Risiko','Faktor 5M1E','Dampak Risiko','Existing Control','Efektivitas Control','Likelihood [L]','Impact [I]','Skor Risiko [L x I]','Level Risiko','Mitigasi','PIC','Target Waktu'];
 const controlOptions=[
@@ -96,13 +128,11 @@ function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function toast(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').style.display='none',2600)}
 function persist(msg){try{localStorage.setItem(KEY,JSON.stringify(db));toast(msg||'Data tersimpan di browser ini.');}catch(e){toast('Penyimpanan gagal. Unduh cadangan atau kurangi data.')} }
 function getContext(){return {unit:$('unitName').value.trim(),head:$('headName').value.trim(),goals:$('goals').value.trim(),processes:$('processes').value.trim(),issues:$('issues').value.trim(),period:$('period').value.trim(),volume:$('volume').value}}
-function saveContext(){let c=getContext();if(!c.unit)return toast('Nama unit wajib diisi.');activeUnit=c.unit;db.contexts[c.unit]=c;persist('Konteks unit disimpan.')}
-function switchUnitContext(){const unit=$('unitName').value.trim();if(unit===activeUnit)return;activeUnit=unit;const saved=db.contexts[unit];if(saved){$('headName').value=saved.head||'';$('goals').value=saved.goals||'';$('processes').value=saved.processes||'';$('issues').value=saved.issues||'';$('period').value=saved.period||'2027';if(saved.volume)$('volume').value=saved.volume;}else{$('headName').value='';$('goals').value='';$('processes').value='';$('issues').value='';$('period').value='2027';$('volume').selectedIndex=0;}rows=db.risks.filter(r=>r.unit===unit).map(r=>({...r}));renderTable();refreshSavedList();toast(unit?(rows.length?'Data tersimpan untuk '+unit+' dimuat.':'Unit baru dipilih. Tabel risiko dikosongkan.'):'Nama unit dikosongkan. Tabel risiko dikosongkan.')}
-function loadContext(){let names=Object.keys(db.contexts);let savedNames=[...new Set(db.risks.map(r=>r.unit).filter(Boolean))];let pick=names[0]||savedNames[0];if(pick){let c=db.contexts[pick]||{unit:pick};$('unitName').value=c.unit||pick;$('headName').value=c.head||'';$('goals').value=c.goals||'';$('processes').value=c.processes||'';$('issues').value=c.issues||'';$('period').value=c.period||'2027';if(c.volume)$('volume').value=c.volume;activeUnit=pick;rows=db.risks.filter(r=>r.unit===pick).map(r=>({...r}));}refreshSavedList();renderTable()}
+function saveContext(){let c=getContext();if(!c.unit)return toast('Nama unit wajib diisi.');db.contexts[c.unit]=c;persist('Konteks unit disimpan.')}
+function loadContext(){let names=Object.keys(db.contexts);let savedNames=[...new Set(db.risks.map(r=>r.unit).filter(Boolean))];let pick=names[0]||savedNames[0];if(pick){let c=db.contexts[pick]||{unit:pick};$('unitName').value=c.unit||pick;$('headName').value=c.head||'';$('goals').value=c.goals||'';$('processes').value=c.processes||'';$('issues').value=c.issues||'';$('period').value=c.period||'2027';if(c.volume)$('volume').value=c.volume;rows=db.risks.filter(r=>r.unit===pick).map(r=>({...r}));}refreshSavedList();renderTable()}
 function refreshSavedList(){let sel=$('savedRegisterSelect');if(!sel)return;let previous=sel.value;let names=[...new Set(db.risks.map(r=>r.unit).filter(Boolean))].sort();sel.innerHTML='<option value="">Pilih data tersimpan</option>'+names.map(n=>`<option value="${esc(n)}">${esc(n)} (${db.risks.filter(r=>r.unit===n).length} risiko)</option>`).join('');if(names.includes(previous))sel.value=previous;else if(names.includes($('unitName').value.trim()))sel.value=$('unitName').value.trim()}
-function loadSavedRegister(){let unit=$('savedRegisterSelect').value;if(!unit)return toast('Pilih unit yang memiliki data tersimpan.');$('unitName').value=unit;activeUnit=unit;let c=db.contexts[unit];if(c){$('headName').value=c.head||'';$('goals').value=c.goals||'';$('processes').value=c.processes||'';$('issues').value=c.issues||'';$('period').value=c.period||'2027';if(c.volume)$('volume').value=c.volume;}rows=db.risks.filter(r=>r.unit===unit).map(r=>({...r}));renderTable();toast('Risk Register '+unit+' berhasil dibuka kembali.')}
+function loadSavedRegister(){let unit=$('savedRegisterSelect').value;if(!unit)return toast('Pilih unit yang memiliki data tersimpan.');$('unitName').value=unit;let c=db.contexts[unit];if(c){$('headName').value=c.head||'';$('goals').value=c.goals||'';$('processes').value=c.processes||'';$('issues').value=c.issues||'';$('period').value=c.period||'2027';if(c.volume)$('volume').value=c.volume;}rows=db.risks.filter(r=>r.unit===unit).map(r=>({...r}));renderTable();toast('Risk Register '+unit+' berhasil dibuka kembali.')}
 function makePrompt(){
- switchUnitContext();
  let c=getContext();
  if(!c.unit||!c.goals||!c.processes)return toast('Isi nama unit, sasaran, dan proses bisnis terlebih dahulu.');
  db.contexts[c.unit]=c;persist('Konteks unit disimpan.');
@@ -215,7 +245,7 @@ function importAI(){
   return toast('Tidak ada baris yang lolos. Baris ditolak: '+rejected+'. '+(detail||'Tidak ditemukan baris TSV/Markdown yang dikenali.')+'. Pastikan hasil berupa tabel 16 kolom.');
  }
  const unit=$('unitName').value.trim();if(!unit)return toast('Isi nama unit sebelum mengimpor hasil AI.');
- rows=parsed;renderTable();$('aiPaste').value='';
+ rows=rows.concat(parsed);renderTable();$('aiPaste').value='';
  toast(parsed.length+' risiko berhasil diimpor. '+rejected+' baris ditolak. '+(Object.keys(reasons).length?'Alasan: '+Object.entries(reasons).map(([k,v])=>k+' ('+v+')').join('; '):''));
 }
 function blankRow(){return {no:'',code:'',statement:'',category:'',cause:'',factor:'',impactText:'',control:'',effect:'',likelihood:'',impact:'',score:'',level:'',mitigation:'',pic:'',target:''}}
@@ -340,7 +370,7 @@ function exportExcel(){
 
 function download(blob,name){let a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
 function backup(){download(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),'Risk_Unit_Builder_Backup.json')}
-$('unitName').addEventListener('change',switchUnitContext);$('generatePromptBtn').onclick=makePrompt;$('copyPromptBtn').onclick=copyPrompt;$('saveContextBtn').onclick=saveContext;$('importAiBtn').onclick=importAI;$('clearPasteBtn').onclick=()=>$('aiPaste').value='';$('addRowBtn').onclick=addManual;$('saveAllBtn').onclick=saveAll;$('loadSavedBtn').onclick=loadSavedRegister;$('savedRegisterSelect').addEventListener('change',()=>{});$('saveSettingsBtn').onclick=saveSettings;$('exportBtn').onclick=exportExcel;$('printBtn').onclick=()=>window.print();$('backupBtn').onclick=backup;
+$('generatePromptBtn').onclick=makePrompt;$('copyPromptBtn').onclick=copyPrompt;$('saveContextBtn').onclick=saveContext;$('importAiBtn').onclick=importAI;$('clearPasteBtn').onclick=()=>$('aiPaste').value='';$('addRowBtn').onclick=addManual;$('saveAllBtn').onclick=saveAll;$('loadSavedBtn').onclick=loadSavedRegister;$('savedRegisterSelect').addEventListener('change',()=>{});$('saveSettingsBtn').onclick=saveSettings;$('exportBtn').onclick=exportExcel;$('printBtn').onclick=()=>window.print();$('backupBtn').onclick=backup;
 loadContext();
 })();
 </script></body></html>
