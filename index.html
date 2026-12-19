@@ -73,7 +73,7 @@ const $=id=>document.getElementById(id);
 const blank=()=>({users:[{username:'admin',password:'admin123',name:'Administrator',role:'Administrator'}],contexts:{},risks:[],thresholds:{low:4,med:9,high:16}});
 let db;try{db=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){db=blank()}
 if(!db.users)db.users=blank().users;if(!db.contexts)db.contexts={};if(!db.risks)db.risks=[];if(!db.thresholds)db.thresholds=blank().thresholds;
-let promptText='',rows=[];
+let promptText='',rows=[],activeUnit='';
 const fields=['no','code','statement','category','cause','factor','impactText','control','effect','likelihood','impact','score','level','mitigation','pic','target'];
 const labels=['No','Kode Risiko','Pernyataan Risiko','Kategori Risiko','Penyebab Risiko','Faktor 5M1E','Dampak Risiko','Existing Control','Efektivitas Control','Likelihood [L]','Impact [I]','Skor Risiko [L x I]','Level Risiko','Mitigasi','PIC','Target Waktu'];
 const controlOptions=[
@@ -96,11 +96,13 @@ function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function toast(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').style.display='none',2600)}
 function persist(msg){try{localStorage.setItem(KEY,JSON.stringify(db));toast(msg||'Data tersimpan di browser ini.');}catch(e){toast('Penyimpanan gagal. Unduh cadangan atau kurangi data.')} }
 function getContext(){return {unit:$('unitName').value.trim(),head:$('headName').value.trim(),goals:$('goals').value.trim(),processes:$('processes').value.trim(),issues:$('issues').value.trim(),period:$('period').value.trim(),volume:$('volume').value}}
-function saveContext(){let c=getContext();if(!c.unit)return toast('Nama unit wajib diisi.');db.contexts[c.unit]=c;persist('Konteks unit disimpan.')}
-function loadContext(){let names=Object.keys(db.contexts);let savedNames=[...new Set(db.risks.map(r=>r.unit).filter(Boolean))];let pick=names[0]||savedNames[0];if(pick){let c=db.contexts[pick]||{unit:pick};$('unitName').value=c.unit||pick;$('headName').value=c.head||'';$('goals').value=c.goals||'';$('processes').value=c.processes||'';$('issues').value=c.issues||'';$('period').value=c.period||'2027';if(c.volume)$('volume').value=c.volume;rows=db.risks.filter(r=>r.unit===pick).map(r=>({...r}));}refreshSavedList();renderTable()}
+function saveContext(){let c=getContext();if(!c.unit)return toast('Nama unit wajib diisi.');activeUnit=c.unit;db.contexts[c.unit]=c;persist('Konteks unit disimpan.')}
+function switchUnitContext(){const unit=$('unitName').value.trim();if(unit===activeUnit)return;activeUnit=unit;const saved=db.contexts[unit];if(saved){$('headName').value=saved.head||'';$('goals').value=saved.goals||'';$('processes').value=saved.processes||'';$('issues').value=saved.issues||'';$('period').value=saved.period||'2027';if(saved.volume)$('volume').value=saved.volume;}else{$('headName').value='';$('goals').value='';$('processes').value='';$('issues').value='';$('period').value='2027';$('volume').selectedIndex=0;}rows=db.risks.filter(r=>r.unit===unit).map(r=>({...r}));renderTable();refreshSavedList();toast(unit?(rows.length?'Data tersimpan untuk '+unit+' dimuat.':'Unit baru dipilih. Tabel risiko dikosongkan.'):'Nama unit dikosongkan. Tabel risiko dikosongkan.')}
+function loadContext(){let names=Object.keys(db.contexts);let savedNames=[...new Set(db.risks.map(r=>r.unit).filter(Boolean))];let pick=names[0]||savedNames[0];if(pick){let c=db.contexts[pick]||{unit:pick};$('unitName').value=c.unit||pick;$('headName').value=c.head||'';$('goals').value=c.goals||'';$('processes').value=c.processes||'';$('issues').value=c.issues||'';$('period').value=c.period||'2027';if(c.volume)$('volume').value=c.volume;activeUnit=pick;rows=db.risks.filter(r=>r.unit===pick).map(r=>({...r}));}refreshSavedList();renderTable()}
 function refreshSavedList(){let sel=$('savedRegisterSelect');if(!sel)return;let previous=sel.value;let names=[...new Set(db.risks.map(r=>r.unit).filter(Boolean))].sort();sel.innerHTML='<option value="">Pilih data tersimpan</option>'+names.map(n=>`<option value="${esc(n)}">${esc(n)} (${db.risks.filter(r=>r.unit===n).length} risiko)</option>`).join('');if(names.includes(previous))sel.value=previous;else if(names.includes($('unitName').value.trim()))sel.value=$('unitName').value.trim()}
-function loadSavedRegister(){let unit=$('savedRegisterSelect').value;if(!unit)return toast('Pilih unit yang memiliki data tersimpan.');$('unitName').value=unit;let c=db.contexts[unit];if(c){$('headName').value=c.head||'';$('goals').value=c.goals||'';$('processes').value=c.processes||'';$('issues').value=c.issues||'';$('period').value=c.period||'2027';if(c.volume)$('volume').value=c.volume;}rows=db.risks.filter(r=>r.unit===unit).map(r=>({...r}));renderTable();toast('Risk Register '+unit+' berhasil dibuka kembali.')}
+function loadSavedRegister(){let unit=$('savedRegisterSelect').value;if(!unit)return toast('Pilih unit yang memiliki data tersimpan.');$('unitName').value=unit;activeUnit=unit;let c=db.contexts[unit];if(c){$('headName').value=c.head||'';$('goals').value=c.goals||'';$('processes').value=c.processes||'';$('issues').value=c.issues||'';$('period').value=c.period||'2027';if(c.volume)$('volume').value=c.volume;}rows=db.risks.filter(r=>r.unit===unit).map(r=>({...r}));renderTable();toast('Risk Register '+unit+' berhasil dibuka kembali.')}
 function makePrompt(){
+ switchUnitContext();
  let c=getContext();
  if(!c.unit||!c.goals||!c.processes)return toast('Isi nama unit, sasaran, dan proses bisnis terlebih dahulu.');
  db.contexts[c.unit]=c;persist('Konteks unit disimpan.');
@@ -213,7 +215,7 @@ function importAI(){
   return toast('Tidak ada baris yang lolos. Baris ditolak: '+rejected+'. '+(detail||'Tidak ditemukan baris TSV/Markdown yang dikenali.')+'. Pastikan hasil berupa tabel 16 kolom.');
  }
  const unit=$('unitName').value.trim();if(!unit)return toast('Isi nama unit sebelum mengimpor hasil AI.');
- rows=rows.concat(parsed);renderTable();$('aiPaste').value='';
+ rows=parsed;renderTable();$('aiPaste').value='';
  toast(parsed.length+' risiko berhasil diimpor. '+rejected+' baris ditolak. '+(Object.keys(reasons).length?'Alasan: '+Object.entries(reasons).map(([k,v])=>k+' ('+v+')').join('; '):''));
 }
 function blankRow(){return {no:'',code:'',statement:'',category:'',cause:'',factor:'',impactText:'',control:'',effect:'',likelihood:'',impact:'',score:'',level:'',mitigation:'',pic:'',target:''}}
@@ -338,7 +340,7 @@ function exportExcel(){
 
 function download(blob,name){let a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
 function backup(){download(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),'Risk_Unit_Builder_Backup.json')}
-$('generatePromptBtn').onclick=makePrompt;$('copyPromptBtn').onclick=copyPrompt;$('saveContextBtn').onclick=saveContext;$('importAiBtn').onclick=importAI;$('clearPasteBtn').onclick=()=>$('aiPaste').value='';$('addRowBtn').onclick=addManual;$('saveAllBtn').onclick=saveAll;$('loadSavedBtn').onclick=loadSavedRegister;$('savedRegisterSelect').addEventListener('change',()=>{});$('saveSettingsBtn').onclick=saveSettings;$('exportBtn').onclick=exportExcel;$('printBtn').onclick=()=>window.print();$('backupBtn').onclick=backup;
+$('unitName').addEventListener('change',switchUnitContext);$('generatePromptBtn').onclick=makePrompt;$('copyPromptBtn').onclick=copyPrompt;$('saveContextBtn').onclick=saveContext;$('importAiBtn').onclick=importAI;$('clearPasteBtn').onclick=()=>$('aiPaste').value='';$('addRowBtn').onclick=addManual;$('saveAllBtn').onclick=saveAll;$('loadSavedBtn').onclick=loadSavedRegister;$('savedRegisterSelect').addEventListener('change',()=>{});$('saveSettingsBtn').onclick=saveSettings;$('exportBtn').onclick=exportExcel;$('printBtn').onclick=()=>window.print();$('backupBtn').onclick=backup;
 loadContext();
 })();
 </script></body></html>
