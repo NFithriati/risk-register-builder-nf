@@ -65,7 +65,7 @@ body.logged-in #logoutBtn{display:inline-block}
    <div class="field"><label>Periode penilaian</label><input id="period" value="2027"></div>
    <div class="field"><label>Jumlah risiko yang diusulkan</label><select id="volume"><option value="Secukupnya, hanya risiko yang relevan dan tidak duplikatif">Secukupnya, sesuai proses (disarankan)</option><option value="Prioritaskan 10 sampai 15 risiko utama">10–15 risiko utama</option><option value="Identifikasi secara komprehensif, tanpa membatasi jumlah">Komprehensif</option></select></div>
   </div>
-  <div class="actions"><button class="primary" id="generatePromptBtn">Generate Prompt AI</button><button class="secondary" id="saveContextBtn">Simpan konteks unit</button></div>
+  <div class="actions"><button class="primary" id="generatePromptBtn">Generate Prompt AI</button><button class="secondary" id="saveContextBtn">Gunakan konteks sementara</button></div>
  </section>
  <section class="panel no-print" id="aiPanel">
   <h2>2. Generate usulan risiko dengan AI</h2>
@@ -77,13 +77,9 @@ body.logged-in #logoutBtn{display:inline-block}
   <p class="small muted">Jika ChatGPT memberikan tabel Markdown, salin isi tabelnya. Baris judul/nomor kolom akan dikenali dan dilewati.</p>
  </section>
  <section class="panel">
-  <div class="heading" style="margin-bottom:10px"><div><h2 style="margin:0">3. Validasi seluruh risiko dalam satu tabel</h2><p class="small muted">Periksa dan koreksi semua baris sebelum menyimpan. Kolom yang belum dapat ditentukan dibiarkan kosong.</p></div><div class="toolbar no-print"><button class="secondary" id="addRowBtn">+ Tambah risiko manual</button><button class="primary" id="saveAllBtn">Simpan seluruh tabel</button></div></div>
-  <div class="summary"><span><small class="muted">Jumlah risiko</small><b id="riskCount">0</b></span><span><small class="muted">Penilaian belum lengkap</small><b id="incompleteCount">0</b></span><span><small class="muted">Tersimpan</small><b id="savedCount">0</b></span></div>
-  <div class="no-print" style="background:#f6f8f9;border:1px solid var(--line);border-radius:9px;padding:12px;margin:10px 0 13px">
-   <b style="color:var(--navy)">Risk Register Tersimpan</b>
-   <p class="small muted" style="margin:4px 0 9px">Pilih unit untuk membuka kembali daftar risiko yang sebelumnya disimpan di browser ini.</p>
-   <div class="toolbar"><select id="savedRegisterSelect" style="min-width:240px;padding:9px;border:1px solid #ccd7de;border-radius:7px"><option value="">Pilih data tersimpan</option></select><button class="primary" id="loadSavedBtn">Muat Risk Register</button></div>
-  </div>
+  <div class="heading" style="margin-bottom:10px"><div><h2 style="margin:0">3. Validasi seluruh risiko dalam satu tabel</h2><p class="small muted">Periksa dan koreksi semua baris. Data hanya berlaku selama sesi login; ekspor ke Excel sebelum keluar.</p></div><div class="toolbar no-print"><button class="secondary" id="addRowBtn">+ Tambah risiko manual</button></div></div>
+  <div class="summary"><span><small class="muted">Jumlah risiko</small><b id="riskCount">0</b></span><span><small class="muted">Penilaian belum lengkap</small><b id="incompleteCount">0</b></span><span><small class="muted">Status data</small><b id="savedCount">Sesi ini</b></span></div>
+
   <div class="tablewrap" id="tableArea"><div class="empty">Belum ada usulan risiko. Isi konteks unit dan jalankan AI, atau tambahkan risiko manual.</div></div>
  </section>
  <section class="panel no-print">
@@ -94,17 +90,15 @@ body.logged-in #logoutBtn{display:inline-block}
    <div class="field"><label>Skor maksimum Sedang</label><input id="medMax" type="number" min="2" max="25" value="9"></div>
    <div class="field"><label>Skor maksimum Tinggi</label><input id="highMax" type="number" min="3" max="25" value="16"></div>
   </div>
-  <div class="actions"><button class="secondary" id="saveSettingsBtn">Simpan batas level</button><button class="secondary" id="backupBtn">Unduh cadangan JSON</button></div>
+  <div class="actions"><button class="secondary" id="saveSettingsBtn">Simpan batas level</button></div>
  </section>
 </div></main>
 <div id="toast" class="toast"></div>
 <script>
 (()=>{'use strict';
-const KEY='RUB_SIMPLIFIED_V3';
 const $=id=>document.getElementById(id);
-const blank=()=>({users:[{username:'admin',password:'admin123',name:'Administrator',role:'Administrator'}],contexts:{},risks:[],thresholds:{low:4,med:9,high:16}});
-let db;try{db=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){db=blank()}
-if(!db.users)db.users=blank().users;if(!db.contexts)db.contexts={};if(!db.risks)db.risks=[];if(!db.thresholds)db.thresholds=blank().thresholds;
+const blank=()=>({users:[],contexts:{},risks:[],thresholds:{low:4,med:9,high:16}});
+let db=blank();
 let promptText='',rows=[];
 const fields=['no','code','statement','category','cause','factor','impactText','control','effect','likelihood','impact','score','level','mitigation','pic','target'];
 const labels=['No','Kode Risiko','Pernyataan Risiko','Kategori Risiko','Penyebab Risiko','Faktor 5M1E','Dampak Risiko','Existing Control','Efektivitas Control','Likelihood [L]','Impact [I]','Skor Risiko [L x I]','Level Risiko','Mitigasi','PIC','Target Waktu'];
@@ -126,10 +120,10 @@ const effectOptions=[
 ];
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function toast(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').style.display='none',2600)}
-function persist(msg){try{localStorage.setItem(KEY,JSON.stringify(db));toast(msg||'Data tersimpan di browser ini.');}catch(e){toast('Penyimpanan gagal. Unduh cadangan atau kurangi data.')} }
+function persist(msg){toast('Data hanya tersedia selama sesi ini. '+(msg||'Silakan ekspor ke Excel sebelum keluar.'));}
 function getContext(){return {unit:$('unitName').value.trim(),head:$('headName').value.trim(),goals:$('goals').value.trim(),processes:$('processes').value.trim(),issues:$('issues').value.trim(),period:$('period').value.trim(),volume:$('volume').value}}
-function saveContext(){let c=getContext();if(!c.unit)return toast('Nama unit wajib diisi.');db.contexts[c.unit]=c;persist('Konteks unit disimpan.')}
-function loadContext(){let names=Object.keys(db.contexts);let savedNames=[...new Set(db.risks.map(r=>r.unit).filter(Boolean))];let pick=names[0]||savedNames[0];if(pick){let c=db.contexts[pick]||{unit:pick};$('unitName').value=c.unit||pick;$('headName').value=c.head||'';$('goals').value=c.goals||'';$('processes').value=c.processes||'';$('issues').value=c.issues||'';$('period').value=c.period||'2027';if(c.volume)$('volume').value=c.volume;rows=db.risks.filter(r=>r.unit===pick).map(r=>({...r}));}refreshSavedList();renderTable()}
+function saveContext(){let c=getContext();if(!c.unit)return toast('Nama unit wajib diisi.');toast('Konteks digunakan sementara selama sesi ini. Ekspor hasil ke Excel bila sudah selesai.')}
+function loadContext(){rows=[];renderTable()}
 function refreshSavedList(){let sel=$('savedRegisterSelect');if(!sel)return;let previous=sel.value;let names=[...new Set(db.risks.map(r=>r.unit).filter(Boolean))].sort();sel.innerHTML='<option value="">Pilih data tersimpan</option>'+names.map(n=>`<option value="${esc(n)}">${esc(n)} (${db.risks.filter(r=>r.unit===n).length} risiko)</option>`).join('');if(names.includes(previous))sel.value=previous;else if(names.includes($('unitName').value.trim()))sel.value=$('unitName').value.trim()}
 function loadSavedRegister(){let unit=$('savedRegisterSelect').value;if(!unit)return toast('Pilih unit yang memiliki data tersimpan.');$('unitName').value=unit;let c=db.contexts[unit];if(c){$('headName').value=c.head||'';$('goals').value=c.goals||'';$('processes').value=c.processes||'';$('issues').value=c.issues||'';$('period').value=c.period||'2027';if(c.volume)$('volume').value=c.volume;}rows=db.risks.filter(r=>r.unit===unit).map(r=>({...r}));renderTable();toast('Risk Register '+unit+' berhasil dibuka kembali.')}
 function makePrompt(){
@@ -272,14 +266,14 @@ holder.innerHTML=`<table class="risk-table"><thead><tr>${th}</tr></thead><tbody>
 holder.querySelectorAll('tbody tr').forEach((tr,i)=>{tr.querySelectorAll('[data-f]').forEach(el=>{el.addEventListener('input',()=>{rows[i][el.dataset.f]=el.value;if(el.dataset.f==='likelihood'||el.dataset.f==='impact'){let l=Number(rows[i].likelihood),im=Number(rows[i].impact),sc=(l>=1&&l<=5&&im>=1&&im<=5)?l*im:'';tr.querySelector('[data-score]').textContent=sc;tr.querySelector('[data-level]').textContent=sc?calcLevel(sc):'';}updateSummary()})});tr.querySelector('[data-remove]').addEventListener('click',()=>{rows.splice(i,1);renderTable()})});
 updateSummary()}
 function updateSummary(){$('riskCount').textContent=rows.length;$('incompleteCount').textContent=rows.filter(r=>!(Number(r.likelihood)>=1&&Number(r.likelihood)<=5&&Number(r.impact)>=1&&Number(r.impact)<=5)).length;$('savedCount').textContent=db.risks.filter(r=>r.unit===($('unitName').value.trim())).length}
-function saveAll(){let unit=$('unitName').value.trim();if(!unit)return toast('Nama unit wajib diisi.');let valid=rows.filter(r=>r.statement.trim());if(!valid.length)return toast('Belum ada risiko untuk disimpan.');let next=valid.map((r,i)=>{let l=Number(r.likelihood),im=Number(r.impact),score=(l>=1&&l<=5&&im>=1&&im<=5)?l*im:'';return {...r,no:i+1,code:r.code||'RSK-'+String(i+1).padStart(3,'0'),unit,period:$('period').value,score,level:score?calcLevel(score):''}});db.risks=db.risks.filter(r=>r.unit!==unit).concat(next);db.contexts[unit]=getContext();persist('Risk Register unit berhasil disimpan.');refreshSavedList();renderTable()}
+function saveAll(){toast('Penyimpanan dinonaktifkan. Gunakan tombol Ekspor Excel untuk menyimpan hasil.');}
 function saveSettings(){let low=+$('lowMax').value,med=+$('medMax').value,high=+$('highMax').value;if(!(low>=1&&med>low&&high>med&&high<=25))return toast('Batas harus berurutan dan maksimum 25.');db.thresholds={low,med,high};persist('Batas level risiko disimpan.');renderTable()}
 function exportExcel(){
  const unit=$('unitName').value.trim();
  if(!unit)return toast('Nama unit belum diisi.');
  // Export data yang sedang tampil, bukan hanya salinan lama di penyimpanan.
- let source=(rows.length && rows.some(r=>String(r.statement||'').trim()))?rows:db.risks.filter(r=>r.unit===unit);
- if(!source.length)return toast('Belum ada risiko untuk diekspor. Buat atau muat Risk Register terlebih dahulu.');
+ let source=rows;
+ if(!source.length)return toast('Belum ada risiko untuk diekspor. Buat atau impor risiko terlebih dahulu.');
  const period=$('period').value.trim()||(db.contexts[unit]&&db.contexts[unit].period)||'-';
  const safeUnit=unit.replace(/[^a-z0-9_-]/gi,'_');
  const escXml=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
@@ -370,7 +364,7 @@ function exportExcel(){
 
 function download(blob,name){let a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
 function backup(){download(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),'Risk_Unit_Builder_Backup.json')}
-$('generatePromptBtn').onclick=makePrompt;$('copyPromptBtn').onclick=copyPrompt;$('saveContextBtn').onclick=saveContext;$('importAiBtn').onclick=importAI;$('clearPasteBtn').onclick=()=>$('aiPaste').value='';$('addRowBtn').onclick=addManual;$('saveAllBtn').onclick=saveAll;$('loadSavedBtn').onclick=loadSavedRegister;$('savedRegisterSelect').addEventListener('change',()=>{});$('saveSettingsBtn').onclick=saveSettings;$('exportBtn').onclick=exportExcel;$('printBtn').onclick=()=>window.print();$('backupBtn').onclick=backup;
+$('generatePromptBtn').onclick=makePrompt;$('copyPromptBtn').onclick=copyPrompt;$('saveContextBtn').onclick=saveContext;$('importAiBtn').onclick=importAI;$('clearPasteBtn').onclick=()=>$('aiPaste').value='';$('addRowBtn').onclick=addManual;$('saveSettingsBtn').onclick=saveSettings;$('exportBtn').onclick=exportExcel;$('printBtn').onclick=()=>window.print();
 loadContext();
 })();
 </script></body></html>
