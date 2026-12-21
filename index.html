@@ -7,68 +7,36 @@
 <style>
 :root{--navy:#142f49;--navy2:#244a66;--sage:#e7eee8;--sage2:#d5e2d8;--ink:#263642;--muted:#71808b;--line:#dce4e8;--bg:#f3f6f5;--gold:#b89a58;--white:#fff;--shadow:0 12px 32px rgba(20,47,73,.07)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}button,input,textarea,select{font:inherit}button{border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer;transition:transform .16s ease,box-shadow .16s ease,background .16s ease}button:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(20,47,73,.12)}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid rgba(184,154,88,.28);outline-offset:1px}.primary{background:linear-gradient(135deg,var(--navy),var(--navy2));color:white}.secondary{background:#edf2f3;color:var(--navy);border:1px solid #e0e7e9}.danger{background:#fff0f0;color:#a33}.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:11px}
-header{background:linear-gradient(110deg,#102b43 0%,#1b3d58 65%,#294e62 100%);color:white;padding:18px max(22px,calc((100vw - 1460px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:82px;border-bottom:3px solid var(--gold);box-shadow:0 5px 20px rgba(15,39,59,.14)}.brand{font-weight:850;font-size:18px;letter-spacing:1.2px;display:flex;align-items:center;gap:12px}.brand:before{content:"NF";display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(255,255,255,.35);border-radius:12px;color:#e4d2a8;font-size:14px;letter-spacing:0;background:rgba(255,255,255,.08)}.brand small{display:block;font-size:10px;font-weight:500;opacity:.9;letter-spacing:1.5px;margin-top:2px}.brand .brand-copy{display:block;font-size:13px;font-weight:700;letter-spacing:.3px;color:#e4d2a8;margin-top:5px}.wrap{max-width:1500px;margin:auto;padding:26px 22px 44px}.heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:18px}.heading h1{margin:0;color:var(--navy);font-size:clamp(24px,3vw,32px);letter-spacing:-.7px;line-height:1.2}.heading p{margin:7px 0;color:var(--muted);max-width:720px}.heading>div:first-child:before{content:"HOSPITAL RISK MANAGEMENT TOOL";display:block;color:#8b784f;font-size:10px;font-weight:800;letter-spacing:1.7px;margin-bottom:8px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:21px;margin-bottom:17px;box-shadow:var(--shadow)}.panel h2{font-size:16px;color:var(--navy);margin:0 0 14px;letter-spacing:.1px}.steps{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 18px}.step{padding:8px 13px;border-radius:30px;background:#e9eef1;color:#5c6b75;font-size:12px;font-weight:700;border:1px solid #e1e8eb}.step.active{background:var(--sage);color:#315c42;border-color:var(--sage2)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.field label{display:block;font-size:12px;font-weight:750;color:#52616c;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;padding:11px 12px;border:1px solid #d3dde2;border-radius:10px;background:#fff;color:var(--ink);transition:border .15s,box-shadow .15s}.field input:focus,.field textarea:focus,.field select:focus{border-color:#9bb3a1;box-shadow:0 0 0 3px rgba(155,179,161,.14);outline:none}.field textarea{min-height:88px;resize:vertical}.full{grid-column:1/-1}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.note{background:linear-gradient(100deg,#f0f5f1,#f7f9f7);border:1px solid #e2ebe3;border-left:4px solid #9db7a2;padding:13px 15px;border-radius:10px;color:#45594b;font-size:13px;margin-bottom:15px}.prompt{white-space:pre-wrap;overflow:auto;max-height:430px;background:#f7f9fa;border:1px solid var(--line);border-radius:10px;padding:15px;font:12px/1.6 Consolas,monospace}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:11px}.risk-table{border-collapse:collapse;width:100%;min-width:1900px;font-size:11px}.risk-table th,.risk-table td{border:1px solid #d6dfe3;padding:6px;vertical-align:top}.risk-table th{background:var(--navy);color:white;text-align:center;position:sticky;top:0;z-index:1}.risk-table input,.risk-table select,.risk-table textarea{width:100%;min-width:75px;border:1px solid #d6dfe4;border-radius:5px;padding:6px;font:11px Arial}.risk-table textarea{min-width:135px;min-height:54px;resize:vertical}.risk-table .narrow{min-width:48px}.risk-table .wide{min-width:160px}.risk-table .medium{min-width:115px}.risk-table .score{font-weight:bold;text-align:center;min-width:55px}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.badge{display:inline-block;padding:5px 10px;border-radius:30px;background:var(--sage);color:#315c42;font-size:11px;font-weight:750}.empty{padding:30px;text-align:center;color:var(--muted)}.toast{position:fixed;bottom:18px;right:18px;background:var(--navy);color:white;padding:12px 16px;border-radius:10px;display:none;z-index:20;box-shadow:var(--shadow)}.summary{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.summary span{background:#f8faf9;border:1px solid var(--line);border-radius:11px;padding:10px 14px;min-width:130px}.summary b{font-size:20px;color:var(--navy);display:block}.summary small{font-size:11px}.section-title{display:flex;align-items:center;gap:10px}.section-title:before{content:"";width:4px;height:20px;background:var(--gold);border-radius:5px}.panel>h2{display:flex;align-items:center;gap:10px}.panel>h2:before{content:"";width:4px;height:19px;background:var(--gold);border-radius:5px}
+header{background:linear-gradient(110deg,#102b43 0%,#1b3d58 65%,#294e62 100%);color:white;padding:18px max(22px,calc((100vw - 1460px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:82px;border-bottom:3px solid var(--gold);box-shadow:0 5px 20px rgba(15,39,59,.14)}.brand{font-weight:850;font-size:18px;letter-spacing:1.2px;display:flex;align-items:center;gap:12px}.brand:before{content:"RR";display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(255,255,255,.35);border-radius:12px;color:#e4d2a8;font-size:14px;letter-spacing:0;background:rgba(255,255,255,.08)}.brand small{display:block;font-size:10px;font-weight:500;opacity:.78;letter-spacing:1.5px;margin-top:2px}.wrap{max-width:1500px;margin:auto;padding:26px 22px 44px}.heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:18px}.heading h1{margin:0;color:var(--navy);font-size:clamp(24px,3vw,32px);letter-spacing:-.7px;line-height:1.2}.heading p{margin:7px 0;color:var(--muted);max-width:720px}.heading>div:first-child:before{content:"HOSPITAL RISK MANAGEMENT TOOL";display:block;color:#8b784f;font-size:10px;font-weight:800;letter-spacing:1.7px;margin-bottom:8px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:21px;margin-bottom:17px;box-shadow:var(--shadow)}.panel h2{font-size:16px;color:var(--navy);margin:0 0 14px;letter-spacing:.1px}.steps{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 18px}.step{padding:8px 13px;border-radius:30px;background:#e9eef1;color:#5c6b75;font-size:12px;font-weight:700;border:1px solid #e1e8eb}.step.active{background:var(--sage);color:#315c42;border-color:var(--sage2)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.field label{display:block;font-size:12px;font-weight:750;color:#52616c;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;padding:11px 12px;border:1px solid #d3dde2;border-radius:10px;background:#fff;color:var(--ink);transition:border .15s,box-shadow .15s}.field input:focus,.field textarea:focus,.field select:focus{border-color:#9bb3a1;box-shadow:0 0 0 3px rgba(155,179,161,.14);outline:none}.field textarea{min-height:88px;resize:vertical}.full{grid-column:1/-1}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.note{background:linear-gradient(100deg,#f0f5f1,#f7f9f7);border:1px solid #e2ebe3;border-left:4px solid #9db7a2;padding:13px 15px;border-radius:10px;color:#45594b;font-size:13px;margin-bottom:15px}.prompt{white-space:pre-wrap;overflow:auto;max-height:430px;background:#f7f9fa;border:1px solid var(--line);border-radius:10px;padding:15px;font:12px/1.6 Consolas,monospace}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:11px}.risk-table{border-collapse:collapse;width:100%;min-width:1900px;font-size:11px}.risk-table th,.risk-table td{border:1px solid #d6dfe3;padding:6px;vertical-align:top}.risk-table th{background:var(--navy);color:white;text-align:center;position:sticky;top:0;z-index:1}.risk-table input,.risk-table select,.risk-table textarea{width:100%;min-width:75px;border:1px solid #d6dfe4;border-radius:5px;padding:6px;font:11px Arial}.risk-table textarea{min-width:135px;min-height:54px;resize:vertical}.risk-table .narrow{min-width:48px}.risk-table .wide{min-width:160px}.risk-table .medium{min-width:115px}.risk-table .score{font-weight:bold;text-align:center;min-width:55px}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.badge{display:inline-block;padding:5px 10px;border-radius:30px;background:var(--sage);color:#315c42;font-size:11px;font-weight:750}.empty{padding:30px;text-align:center;color:var(--muted)}.toast{position:fixed;bottom:18px;right:18px;background:var(--navy);color:white;padding:12px 16px;border-radius:10px;display:none;z-index:20;box-shadow:var(--shadow)}.summary{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.summary span{background:#f8faf9;border:1px solid var(--line);border-radius:11px;padding:10px 14px;min-width:130px}.summary b{font-size:20px;color:var(--navy);display:block}.summary small{font-size:11px}.section-title{display:flex;align-items:center;gap:10px}.section-title:before{content:"";width:4px;height:20px;background:var(--gold);border-radius:5px}.panel>h2{display:flex;align-items:center;gap:10px}.panel>h2:before{content:"";width:4px;height:19px;background:var(--gold);border-radius:5px}
 @media(max-width:700px){header{padding:14px 16px;min-height:72px}.brand{font-size:15px;gap:9px}.brand:before{width:36px;height:36px;border-radius:10px}.brand small{font-size:8px;letter-spacing:1px}.wrap{padding:17px 12px 30px}.grid{grid-template-columns:1fr}.full{grid-column:auto}.heading{display:block}.heading h1{font-size:25px}.toolbar{margin-top:12px}.toolbar button{flex:1;min-width:140px}.panel{padding:16px;border-radius:13px}.steps{gap:6px}.step{font-size:10px;padding:7px 9px}.summary span{flex:1;min-width:calc(50% - 8px)}.actions button{flex:1}.risk-table{min-width:1800px}}
 /* Copyright strip below the main header */
-
-@media print{@page{size:A4 landscape;margin:7mm}body{background:white;font-size:9px}header,.no-print,.toast{display:none!important}.wrap{padding:0;max-width:none}.panel{border:0;padding:0;margin:0 0 8px;box-shadow:none}.risk-table{min-width:0;width:100%;font-size:6.5px}.risk-table th,.risk-table td{padding:3px;position:static}.risk-table input,.risk-table textarea,.risk-table select{border:0;padding:1px;font-size:6.5px;min-width:0}.heading h1{font-size:16px}.heading h1:after{content:"@nurulfithriati";display:block;font-size:10px;font-weight:700;letter-spacing:.4px;color:#52616c;margin-top:3px}}
+.copyright-strip{max-width:1500px;margin:0 auto;padding:7px 22px 0;text-align:right;color:#71808b;font-size:10px;font-weight:700;letter-spacing:.45px}
+@media(max-width:700px){.copyright-strip{padding:6px 12px 0;font-size:9px}}
+@media print{@page{size:landscape;margin:7mm}body{background:white;font-size:9px}header,.copyright-strip,.no-print,.toast{display:none!important}.wrap{padding:0;max-width:none}.panel{border:0;padding:0;margin:0 0 8px;box-shadow:none}.risk-table{min-width:0;width:100%;font-size:6.5px}.risk-table th,.risk-table td{padding:3px;position:static}.risk-table input,.risk-table textarea,.risk-table select{border:0;padding:1px;font-size:6.5px;min-width:0}.heading h1{font-size:16px}}
 </style>
-<style>
-#loginScreen{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#102b43,#294e62)}
-.login-card{width:min(420px,100%);background:#fff;border-radius:18px;padding:30px;box-shadow:0 20px 60px rgba(0,0,0,.24)}
-.login-card h1{margin:0 0 6px;color:#142f49;font-size:23px}.login-card p{margin:0 0 22px;color:#71808b;font-size:13px}
-.login-card label{display:block;font-size:12px;font-weight:750;color:#52616c;margin:14px 0 6px}.login-card input{width:100%;padding:12px;border:1px solid #d3dde2;border-radius:10px}
-.login-card button{width:100%;margin-top:20px}.login-error{color:#a33;font-size:12px;margin-top:10px;min-height:18px}
-#logoutBtn{display:none;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);padding:8px 12px;font-size:11px}
-body.logged-in #logoutBtn{display:inline-block}
-</style>
-<div id="loginScreen">
- <form class="login-card" id="loginForm">
-  <h1>Risk Register Builder</h1><p>Silakan login untuk melanjutkan ke aplikasi.</p>
-  <label for="loginUsername">Username</label><input id="loginUsername" autocomplete="username" required>
-  <label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required>
-  <button class="primary" type="submit">Login</button><div class="login-error" id="loginError" role="alert"></div>
- </form>
-</div>
-<script>
-(function(){
- const USER='Registerunit', PASS='NF2027$';
- const screen=document.getElementById('loginScreen');
- document.getElementById('loginForm').addEventListener('submit',function(e){
-  e.preventDefault();
-  const u=document.getElementById('loginUsername').value;
-  const p=document.getElementById('loginPassword').value;
-  if(u===USER && p===PASS){screen.style.display='none';document.body.classList.add('logged-in');document.getElementById('loginError').textContent='';}
-  else{document.getElementById('loginError').textContent='Username atau password tidak sesuai.';document.getElementById('loginPassword').value='';}
- });
- document.getElementById('logoutBtn').addEventListener('click',function(){location.reload();});
-})();
-</script>
-
 </head>
 <body>
-<header><div class="brand"><span>RISK REGISTER BUILDER<small>AI-ASSISTED HOSPITAL RISK REGISTER</small><span class="brand-copy">@nurulfithriati</span></span></div><button id="logoutBtn" type="button">Logout</button></header>
-
+<header><div class="brand"><span>RISK REGISTER BUILDER<small>AI-ASSISTED HOSPITAL RISK REGISTER</small></span></div><span class="badge" style="background:rgba(231,238,232,.14);color:#e6eee8;border:1px solid rgba(255,255,255,.2)">NF · UNIT TOOL</span></header>
+<div class="copyright-strip">© nurulfithriati@2026</div>
 <main id="app"><div class="wrap">
- <div class="heading"><div><h1>Penyusunan Risk Register Unit</h1><p>Susun usulan risiko berdasarkan sasaran dan proses bisnis unit, validasi dalam satu tabel, lalu ekspor hasilnya ke Excel.</p></div><div class="toolbar no-print"><button class="secondary" id="exportBtn">Ekspor Worksheet Excel</button><button class="secondary" id="printBtn">Cetak Risk Register</button></div></div>
+ <div class="heading"><div><h1>Penyusunan Risk Register Unit</h1><p>Risk Register Builder untuk membantu Unit Kerja menyusun Risk Register.</p></div></div>
  <div class="steps no-print"><span class="step active">1. Input singkat</span><span class="step">2. Generate AI</span><span class="step">3. Validasi tabel</span><span class="step">4. Simpan & cetak</span></div>
  <section class="panel no-print">
   <h2>1. Input konteks unit</h2>
-  <div class="note">Cukup masukkan informasi inti. Tidak perlu mengisi penyebab, dampak, kategori, kontrol dan mitigasi satu per satu. AI akan membuat usulan seluruhnya dalam satu proses.</div>
+  <div class="note">Masukkan informasi utama unit kerja sebagai dasar penyusunan usulan risiko.</div>
   <div class="grid">
    <div class="field"><label>Nama unit *</label><input id="unitName" placeholder="Contoh: Instalasi Farmasi"></div>
-   <div class="field"><label>Nama kepala unit</label><input id="headName" placeholder="Nama kepala unit"></div>
-   <div class="field full"><label>Sasaran unit *</label><textarea id="goals" placeholder="Apa sasaran/hasil utama unit? Contoh: menjamin ketersediaan obat yang aman dan bermutu."></textarea></div>
-   <div class="field full"><label>Proses bisnis dan aktivitas utama *</label><textarea id="processes" placeholder="Tuliskan beberapa proses/aktivitas, satu per baris. Contoh: Perencanaan kebutuhan obat&#10;Pengadaan obat&#10;Penerimaan dan penyimpanan&#10;Distribusi obat&#10;Pengendalian stok"></textarea></div>
-   <div class="field full"><label>Permasalahan atau kondisi unit</label><textarea id="issues" placeholder="Tuliskan kondisi yang diketahui, kendala, perubahan, atau kejadian yang pernah dialami. Jika tidak ada, tulis: belum ada informasi khusus."></textarea></div>
+   <div class="field full"><label>Sasaran unit * (hasil utama yang harus dicapai unit kerja)</label><textarea id="goals" placeholder="Tuliskan tujuan atau hasil utama unit. Contoh: menjamin ketersediaan obat yang aman, bermutu, dan tepat waktu."></textarea></div>
+   <div class="field full"><label>Proses bisnis dan aktivitas utama * (tahapan pekerjaan rutin dan layanan yang dilaksanakan unit)</label><textarea id="processes" placeholder="Tuliskan proses dan aktivitas utama unit, satu per baris. Contoh: Perencanaan kebutuhan; pengadaan; penerimaan dan penyimpanan; distribusi; pengendalian stok."></textarea></div>
+   <div class="field full"><label>Permasalahan atau kondisi unit (kendala, kejadian, kelemahan proses, atau kondisi yang berisiko menghambat sasaran)</label><textarea id="issues" placeholder="Jelaskan masalah yang pernah atau sedang terjadi, kendala, keluhan, temuan, keterlambatan, kesalahan, atau kondisi yang perlu diperbaiki. Jika belum ada, tuliskan belum ada informasi khusus."></textarea></div>
    <div class="field"><label>Periode penilaian</label><input id="period" value="2027"></div>
    <div class="field"><label>Jumlah risiko yang diusulkan</label><select id="volume"><option value="Secukupnya, hanya risiko yang relevan dan tidak duplikatif">Secukupnya, sesuai proses (disarankan)</option><option value="Prioritaskan 10 sampai 15 risiko utama">10–15 risiko utama</option><option value="Identifikasi secara komprehensif, tanpa membatasi jumlah">Komprehensif</option></select></div>
   </div>
-  <div class="actions"><button class="primary" id="generatePromptBtn">Generate Prompt AI</button><button class="secondary" id="saveContextBtn">Gunakan konteks sementara</button></div>
+  <div class="actions"><button class="primary" id="generatePromptBtn">Generate Prompt AI</button></div>
  </section>
  <section class="panel no-print" id="aiPanel">
-  <h2>2. Generate usulan risiko dengan AI</h2>
-  <div class="note">Metode sesuai keputusan: tanpa API. Klik Generate Prompt, salin ke ChatGPT, lalu minta hasil dalam format TSV. Setelah itu salin tabel TSV dari jawaban ChatGPT dan tempel ke kotak impor di bawah. Satu kali proses untuk seluruh risiko.</div>
+  <h2>2. Generate Usulan Risiko</h2>
+  <div class="note">Klik Generate Prompt, salin ke ChatGPT, minta hasil dalam format TSV, lalu tempelkan hasilnya ke kotak impor di bawah.</div>
   <div class="actions"><button class="primary" id="copyPromptBtn">Salin Prompt AI</button></div>
   <div id="promptBox" class="prompt">Lengkapi input unit, lalu klik Generate Prompt AI.</div>
   <div class="field" style="margin-top:14px"><label>Tempel hasil AI (format TSV / kolom dipisahkan tab)</label><textarea id="aiPaste" style="min-height:130px" placeholder="Tempel hasil tabel dari ChatGPT di sini. Sebaiknya hasil tanpa markdown, kolom dipisahkan TAB."></textarea></div>
@@ -76,9 +44,13 @@ body.logged-in #logoutBtn{display:inline-block}
   <p class="small muted">Jika ChatGPT memberikan tabel Markdown, salin isi tabelnya. Baris judul/nomor kolom akan dikenali dan dilewati.</p>
  </section>
  <section class="panel">
-  <div class="heading" style="margin-bottom:10px"><div><h2 style="margin:0">3. Validasi seluruh risiko dalam satu tabel</h2><p class="small muted">Periksa dan koreksi semua baris. Data hanya berlaku selama sesi login; ekspor ke Excel sebelum keluar.</p></div><div class="toolbar no-print"><button class="secondary" id="addRowBtn">+ Tambah risiko manual</button></div></div>
-  <div class="summary"><span><small class="muted">Jumlah risiko</small><b id="riskCount">0</b></span><span><small class="muted">Penilaian belum lengkap</small><b id="incompleteCount">0</b></span><span><small class="muted">Status data</small><b id="savedCount">Sesi ini</b></span></div>
-
+  <div class="heading" style="margin-bottom:10px"><div><h2 style="margin:0">3. Validasi seluruh risiko dalam satu tabel</h2><p class="small muted">Periksa dan koreksi semua baris sebelum menyimpan. Kolom yang belum dapat ditentukan dibiarkan kosong.</p></div><div class="toolbar no-print"><button class="secondary" id="exportBtn">Ekspor Worksheet Excel</button><button class="secondary" id="addRowBtn">+ Tambah risiko manual</button><button class="primary" id="saveAllBtn">Simpan seluruh tabel</button></div></div>
+  <div class="summary"><span><small class="muted">Jumlah risiko</small><b id="riskCount">0</b></span><span><small class="muted">Penilaian belum lengkap</small><b id="incompleteCount">0</b></span><span><small class="muted">Tersimpan</small><b id="savedCount">0</b></span></div>
+  <div class="no-print" style="background:#f6f8f9;border:1px solid var(--line);border-radius:9px;padding:12px;margin:10px 0 13px">
+   <b style="color:var(--navy)">Risk Register Tersimpan</b>
+   <p class="small muted" style="margin:4px 0 9px">Pilih unit untuk membuka kembali daftar risiko yang sebelumnya disimpan di browser ini.</p>
+   <div class="toolbar"><select id="savedRegisterSelect" style="min-width:240px;padding:9px;border:1px solid #ccd7de;border-radius:7px"><option value="">Pilih data tersimpan</option></select><button class="primary" id="loadSavedBtn">Muat Risk Register</button></div>
+  </div>
   <div class="tablewrap" id="tableArea"><div class="empty">Belum ada usulan risiko. Isi konteks unit dan jalankan AI, atau tambahkan risiko manual.</div></div>
  </section>
  <section class="panel no-print">
@@ -89,16 +61,18 @@ body.logged-in #logoutBtn{display:inline-block}
    <div class="field"><label>Skor maksimum Sedang</label><input id="medMax" type="number" min="2" max="25" value="9"></div>
    <div class="field"><label>Skor maksimum Tinggi</label><input id="highMax" type="number" min="3" max="25" value="16"></div>
   </div>
-  <div class="actions"><button class="secondary" id="saveSettingsBtn">Simpan batas level</button></div>
+  <div class="actions"><button class="secondary" id="saveSettingsBtn">Simpan batas level</button><button class="secondary" id="backupBtn">Unduh cadangan JSON</button></div>
  </section>
 </div></main>
 <div id="toast" class="toast"></div>
 <script>
 (()=>{'use strict';
+const KEY='RUB_SIMPLIFIED_V3';
 const $=id=>document.getElementById(id);
-const blank=()=>({users:[],contexts:{},risks:[],thresholds:{low:4,med:9,high:16}});
-let db=blank();
-let promptText='',rows=[];
+const blank=()=>({users:[{username:'admin',password:'admin123',name:'Administrator',role:'Administrator'}],contexts:{},risks:[],thresholds:{low:4,med:9,high:16}});
+let db;try{db=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){db=blank()}
+if(!db.users)db.users=blank().users;if(!db.contexts)db.contexts={};if(!db.risks)db.risks=[];if(!db.thresholds)db.thresholds=blank().thresholds;
+let promptText='',rows=[],activeUnit='';
 const fields=['no','code','statement','category','cause','factor','impactText','control','effect','likelihood','impact','score','level','mitigation','pic','target'];
 const labels=['No','Kode Risiko','Pernyataan Risiko','Kategori Risiko','Penyebab Risiko','Faktor 5M1E','Dampak Risiko','Existing Control','Efektivitas Control','Likelihood [L]','Impact [I]','Skor Risiko [L x I]','Level Risiko','Mitigasi','PIC','Target Waktu'];
 const controlOptions=[
@@ -119,13 +93,14 @@ const effectOptions=[
 ];
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function toast(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').style.display='none',2600)}
-function persist(msg){toast(msg||'Data hanya berlaku selama sesi login. Ekspor ke Excel sebelum keluar.')}
-function getContext(){return {unit:$('unitName').value.trim(),head:$('headName').value.trim(),goals:$('goals').value.trim(),processes:$('processes').value.trim(),issues:$('issues').value.trim(),period:$('period').value.trim(),volume:$('volume').value}}
-function saveContext(){let c=getContext();if(!c.unit)return toast('Nama unit wajib diisi.');db.contexts[c.unit]=c;toast('Konteks digunakan sementara pada sesi ini.')}
-function loadContext(){let names=Object.keys(db.contexts);let savedNames=[...new Set(db.risks.map(r=>r.unit).filter(Boolean))];let pick=names[0]||savedNames[0];if(pick){let c=db.contexts[pick]||{unit:pick};$('unitName').value=c.unit||pick;$('headName').value=c.head||'';$('goals').value=c.goals||'';$('processes').value=c.processes||'';$('issues').value=c.issues||'';$('period').value=c.period||'2027';if(c.volume)$('volume').value=c.volume;rows=db.risks.filter(r=>r.unit===pick).map(r=>({...r}));}refreshSavedList();renderTable()}
+function persist(msg){try{localStorage.setItem(KEY,JSON.stringify(db));toast(msg||'Data tersimpan di browser ini.');}catch(e){toast('Penyimpanan gagal. Unduh cadangan atau kurangi data.')} }
+function getContext(){return {unit:$('unitName').value.trim(),goals:$('goals').value.trim(),processes:$('processes').value.trim(),issues:$('issues').value.trim(),period:$('period').value.trim(),volume:$('volume').value}}
+function switchUnitContext(){const unit=$('unitName').value.trim();if(unit===activeUnit)return;activeUnit=unit;const saved=db.contexts[unit];if(saved){$('goals').value=saved.goals||'';$('processes').value=saved.processes||'';$('issues').value=saved.issues||'';$('period').value=saved.period||'2027';if(saved.volume)$('volume').value=saved.volume;}else{$('goals').value='';$('processes').value='';$('issues').value='';$('period').value='2027';$('volume').selectedIndex=0;}rows=db.risks.filter(r=>r.unit===unit).map(r=>({...r}));renderTable();refreshSavedList();toast(unit?(rows.length?'Data tersimpan untuk '+unit+' dimuat.':'Unit baru dipilih. Tabel risiko dikosongkan.'):'Nama unit dikosongkan. Tabel risiko dikosongkan.')}
+function loadContext(){let names=Object.keys(db.contexts);let savedNames=[...new Set(db.risks.map(r=>r.unit).filter(Boolean))];let pick=names[0]||savedNames[0];if(pick){let c=db.contexts[pick]||{unit:pick};$('unitName').value=c.unit||pick;$('goals').value=c.goals||'';$('processes').value=c.processes||'';$('issues').value=c.issues||'';$('period').value=c.period||'2027';if(c.volume)$('volume').value=c.volume;activeUnit=pick;rows=db.risks.filter(r=>r.unit===pick).map(r=>({...r}));}refreshSavedList();renderTable()}
 function refreshSavedList(){let sel=$('savedRegisterSelect');if(!sel)return;let previous=sel.value;let names=[...new Set(db.risks.map(r=>r.unit).filter(Boolean))].sort();sel.innerHTML='<option value="">Pilih data tersimpan</option>'+names.map(n=>`<option value="${esc(n)}">${esc(n)} (${db.risks.filter(r=>r.unit===n).length} risiko)</option>`).join('');if(names.includes(previous))sel.value=previous;else if(names.includes($('unitName').value.trim()))sel.value=$('unitName').value.trim()}
-function loadSavedRegister(){let unit=$('savedRegisterSelect').value;if(!unit)return toast('Pilih unit yang memiliki data tersimpan.');$('unitName').value=unit;let c=db.contexts[unit];if(c){$('headName').value=c.head||'';$('goals').value=c.goals||'';$('processes').value=c.processes||'';$('issues').value=c.issues||'';$('period').value=c.period||'2027';if(c.volume)$('volume').value=c.volume;}rows=db.risks.filter(r=>r.unit===unit).map(r=>({...r}));renderTable();toast('Risk Register '+unit+' berhasil dibuka kembali.')}
+function loadSavedRegister(){let unit=$('savedRegisterSelect').value;if(!unit)return toast('Pilih unit yang memiliki data tersimpan.');$('unitName').value=unit;activeUnit=unit;let c=db.contexts[unit];if(c){$('goals').value=c.goals||'';$('processes').value=c.processes||'';$('issues').value=c.issues||'';$('period').value=c.period||'2027';if(c.volume)$('volume').value=c.volume;}rows=db.risks.filter(r=>r.unit===unit).map(r=>({...r}));renderTable();toast('Risk Register '+unit+' berhasil dibuka kembali.')}
 function makePrompt(){
+ switchUnitContext();
  let c=getContext();
  if(!c.unit||!c.goals||!c.processes)return toast('Isi nama unit, sasaran, dan proses bisnis terlebih dahulu.');
  db.contexts[c.unit]=c;persist('Konteks unit disimpan.');
@@ -199,6 +174,7 @@ function normalizeImportedRow(cells){
  return r;
 }
 function importAI(){
+ switchUnitContext();
  const raw=$('aiPaste').value.trim();
  if(!raw)return toast('Tempel hasil AI terlebih dahulu.');
  const lines=raw.split(/\r?\n/).filter(x=>x.trim()),parsed=[];
@@ -238,11 +214,11 @@ function importAI(){
   return toast('Tidak ada baris yang lolos. Baris ditolak: '+rejected+'. '+(detail||'Tidak ditemukan baris TSV/Markdown yang dikenali.')+'. Pastikan hasil berupa tabel 16 kolom.');
  }
  const unit=$('unitName').value.trim();if(!unit)return toast('Isi nama unit sebelum mengimpor hasil AI.');
- rows=rows.concat(parsed);renderTable();$('aiPaste').value='';
+ rows=parsed;renderTable();$('aiPaste').value='';
  toast(parsed.length+' risiko berhasil diimpor. '+rejected+' baris ditolak. '+(Object.keys(reasons).length?'Alasan: '+Object.entries(reasons).map(([k,v])=>k+' ('+v+')').join('; '):''));
 }
 function blankRow(){return {no:'',code:'',statement:'',category:'',cause:'',factor:'',impactText:'',control:'',effect:'',likelihood:'',impact:'',score:'',level:'',mitigation:'',pic:'',target:''}}
-function addManual(){rows.push(blankRow());renderTable()}
+function addManual(){switchUnitContext();rows.push(blankRow());renderTable()}
 function calcLevel(score){let t=db.thresholds;if(!score)return '';if(score<=t.low)return 'Rendah';if(score<=t.med)return 'Sedang';if(score<=t.high)return 'Tinggi';return 'Ekstrem'}
 function renderTable(){let holder=$('tableArea');if(!rows.length){holder.innerHTML='<div class="empty">Belum ada usulan risiko. Isi konteks unit dan jalankan AI, atau tambahkan risiko manual.</div>';updateSummary();return}
 let th=labels.map(x=>`<th>${esc(x)}</th>`).join('')+'<th class="no-print">Aksi</th>';
@@ -264,16 +240,17 @@ let body=rows.map((r,i)=>`<tr data-row="${i}">
 holder.innerHTML=`<table class="risk-table"><thead><tr>${th}</tr></thead><tbody>${body}</tbody></table>`;
 holder.querySelectorAll('tbody tr').forEach((tr,i)=>{tr.querySelectorAll('[data-f]').forEach(el=>{el.addEventListener('input',()=>{rows[i][el.dataset.f]=el.value;if(el.dataset.f==='likelihood'||el.dataset.f==='impact'){let l=Number(rows[i].likelihood),im=Number(rows[i].impact),sc=(l>=1&&l<=5&&im>=1&&im<=5)?l*im:'';tr.querySelector('[data-score]').textContent=sc;tr.querySelector('[data-level]').textContent=sc?calcLevel(sc):'';}updateSummary()})});tr.querySelector('[data-remove]').addEventListener('click',()=>{rows.splice(i,1);renderTable()})});
 updateSummary()}
-function updateSummary(){$('riskCount').textContent=rows.length;$('incompleteCount').textContent=rows.filter(r=>!(Number(r.likelihood)>=1&&Number(r.likelihood)<=5&&Number(r.impact)>=1&&Number(r.impact)<=5)).length;$('savedCount').textContent='Sesi ini'}
-function saveAll(){let unit=$('unitName').value.trim();if(!unit)return toast('Nama unit wajib diisi.');let valid=rows.filter(r=>r.statement.trim());if(!valid.length)return toast('Belum ada risiko untuk disimpan.');let next=valid.map((r,i)=>{let l=Number(r.likelihood),im=Number(r.impact),score=(l>=1&&l<=5&&im>=1&&im<=5)?l*im:'';return {...r,no:i+1,code:r.code||'RSK-'+String(i+1).padStart(3,'0'),unit,period:$('period').value,score,level:score?calcLevel(score):''}});db.risks=db.risks.filter(r=>r.unit!==unit).concat(next);db.contexts[unit]=getContext();persist('Risk Register unit berhasil disimpan.');refreshSavedList();renderTable()}
+function updateSummary(){$('riskCount').textContent=rows.length;$('incompleteCount').textContent=rows.filter(r=>!(Number(r.likelihood)>=1&&Number(r.likelihood)<=5&&Number(r.impact)>=1&&Number(r.impact)<=5)).length;$('savedCount').textContent=db.risks.filter(r=>r.unit===($('unitName').value.trim())).length}
+function saveAll(){switchUnitContext();let unit=$('unitName').value.trim();if(!unit)return toast('Nama unit wajib diisi.');let valid=rows.filter(r=>r.statement.trim());if(!valid.length)return toast('Belum ada risiko untuk disimpan.');let next=valid.map((r,i)=>{let l=Number(r.likelihood),im=Number(r.impact),score=(l>=1&&l<=5&&im>=1&&im<=5)?l*im:'';return {...r,no:i+1,code:r.code||'RSK-'+String(i+1).padStart(3,'0'),unit,period:$('period').value,score,level:score?calcLevel(score):''}});db.risks=db.risks.filter(r=>r.unit!==unit).concat(next);db.contexts[unit]=getContext();persist('Risk Register unit berhasil disimpan.');refreshSavedList();renderTable()}
 function saveSettings(){let low=+$('lowMax').value,med=+$('medMax').value,high=+$('highMax').value;if(!(low>=1&&med>low&&high>med&&high<=25))return toast('Batas harus berurutan dan maksimum 25.');db.thresholds={low,med,high};persist('Batas level risiko disimpan.');renderTable()}
 function exportExcel(){
+ switchUnitContext();
  const unit=$('unitName').value.trim();
  if(!unit)return toast('Nama unit belum diisi.');
  // Export data yang sedang tampil, bukan hanya salinan lama di penyimpanan.
- let source=rows;
+ let source=(rows.length && rows.some(r=>String(r.statement||'').trim()))?rows:db.risks.filter(r=>r.unit===unit);
  if(!source.length)return toast('Belum ada risiko untuk diekspor. Buat atau muat Risk Register terlebih dahulu.');
- const period=$('period').value.trim()||'-';
+ const period=$('period').value.trim()||(db.contexts[unit]&&db.contexts[unit].period)||'-';
  const safeUnit=unit.replace(/[^a-z0-9_-]/gi,'_');
  const escXml=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
  const cols=[5,14,34,17,32,16,30,30,24,11,11,14,15,32,22,18];
@@ -298,7 +275,7 @@ function exportExcel(){
  });
  if(!data.length)return toast('Tidak ada baris risiko valid untuk diekspor.');
  const cell=(v,style='Body')=>`<Cell ss:StyleID="${style}"><Data ss:Type="${typeof v==='number'?'Number':'String'}">${escXml(v)}</Data></Cell>`;
- const titleRow=`<Row ss:Height="32">${cell('MASTER RISK REGISTER','Title')}${Array.from({length:15},()=>'<Cell ss:StyleID="Title"/>').join('')}</Row><Row ss:Height="22">${cell('@nurulfithriati','MetaValue')}${Array.from({length:15},()=>'<Cell ss:StyleID="MetaValue"/>').join('')}</Row>`;
+ const titleRow=`<Row ss:Height="32">${cell('MASTER RISK REGISTER','Title')}${Array.from({length:15},()=>'<Cell ss:StyleID="Title"/>').join('')}</Row>`;
  const metaRow=`<Row ss:Height="25">${cell('UNIT','MetaLabel')}${cell(unit,'MetaValue')}${cell('PERIODE','MetaLabel')}${cell(period,'MetaValue')}${cell('STATUS','MetaLabel')}${cell('USULAN AWAL - WAJIB VALIDASI','MetaValue')}${Array.from({length:10},()=>'<Cell ss:StyleID="MetaValue"/>').join('')}</Row>`;
  const header=`<Row ss:Height="44">${labels.map(x=>cell(x,'Header')).join('')}</Row>`;
  const body=data.map((row,i)=>`<Row ss:AutoFitHeight="1" ss:Height="48">${row.map((v,j)=>cell(v,(j===0||[9,10,11,12].includes(j))?(i%2?'CenterAlt':'Center'):(i%2?'BodyAlt':'Body'))).join('')}</Row>`).join('');
@@ -363,7 +340,7 @@ function exportExcel(){
 
 function download(blob,name){let a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
 function backup(){download(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),'Risk_Unit_Builder_Backup.json')}
-$('generatePromptBtn').addEventListener('click',makePrompt);$('copyPromptBtn').addEventListener('click',copyPrompt);$('saveContextBtn').addEventListener('click',saveContext);$('importAiBtn').addEventListener('click',importAI);$('clearPasteBtn').addEventListener('click',()=>$('aiPaste').value='');$('addRowBtn').addEventListener('click',addManual);$('saveSettingsBtn').addEventListener('click',saveSettings);$('exportBtn').addEventListener('click',exportExcel);$('printBtn').addEventListener('click',()=>window.print());
-renderTable();
+$('unitName').addEventListener('change',switchUnitContext);$('generatePromptBtn').onclick=makePrompt;$('copyPromptBtn').onclick=copyPrompt;$('importAiBtn').onclick=importAI;$('clearPasteBtn').onclick=()=>$('aiPaste').value='';$('addRowBtn').onclick=addManual;$('saveAllBtn').onclick=saveAll;$('loadSavedBtn').onclick=loadSavedRegister;$('savedRegisterSelect').addEventListener('change',()=>{});$('saveSettingsBtn').onclick=saveSettings;$('exportBtn').onclick=exportExcel;$('backupBtn').onclick=backup;
+loadContext();
 })();
 </script></body></html>
