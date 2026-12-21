@@ -37,10 +37,10 @@ header{background:linear-gradient(110deg,#102b43 0%,#1b3d58 65%,#294e62 100%);co
  </section>
  <section class="panel no-print" id="aiPanel">
   <h2>2. Generate Usulan Risiko</h2>
-  <div class="note">Klik Generate Prompt, salin ke ChatGPT, minta hasil dalam format TSV, lalu tempelkan hasilnya ke kotak impor di bawah.</div>
+  <div class="note">Klik Generate Prompt, salin ke AI, minta hasil dalam format TSV, lalu tempelkan hasilnya ke kotak impor di bawah.</div>
   <div class="actions"><button class="primary" id="copyPromptBtn">Salin Prompt AI</button></div>
   <div id="promptBox" class="prompt"></div>
-  <div class="field" style="margin-top:14px"><label>Tempel hasil AI (format TSV / kolom dipisahkan tab)</label><textarea id="aiPaste" style="min-height:130px" placeholder="Tempel hasil tabel dari ChatGPT di sini. Sebaiknya hasil tanpa markdown, kolom dipisahkan TAB."></textarea></div>
+  <div class="field" style="margin-top:14px"><label>Tempel hasil AI (format TSV / kolom dipisahkan tab)</label><textarea id="aiPaste" style="min-height:130px" placeholder="Tempel hasil tabel dari AI di sini. Sebaiknya hasil tanpa markdown, kolom dipisahkan TAB."></textarea></div>
   <div class="actions"><button class="primary" id="importAiBtn">Proses hasil AI ke tabel validasi</button></div>
  </section>
  <section class="panel">
@@ -56,7 +56,7 @@ header{background:linear-gradient(110deg,#102b43 0%,#1b3d58 65%,#294e62 100%);co
    <div class="field"><label>Skor maksimum Sedang</label><input id="medMax" type="number" min="2" max="25" value="9"></div>
    <div class="field"><label>Skor maksimum Tinggi</label><input id="highMax" type="number" min="3" max="25" value="16"></div>
   </div>
-  <div class="actions"><button class="secondary" id="saveSettingsBtn">Simpan batas level</button><button class="secondary" id="backupBtn">Unduh cadangan JSON</button></div>
+  <div class="actions"><button class="secondary" id="saveSettingsBtn">Simpan batas level</button></div>
  </section>
 </div></main>
 <div id="toast" class="toast"></div>
@@ -137,13 +137,13 @@ Untuk setiap risiko, isi 16 posisi kolom secara tepat. Kolom 12 dan 13 sengaja d
 Sebelum mengeluarkan jawaban, periksa setiap baris: tepat 16 kolom; kolom 3 peristiwa risiko; kolom 4 salah satu kategori; kolom 5 penyebab spesifik; kolom 6 satu faktor 5M1E; kolom 7 konsekuensi; kolom 8 satu kontrol dari daftar; kolom 9 salah satu format efektivitas yang ditentukan; kolom 10 dan 11 angka bulat 1-5; kolom 12 dan 13 kosong; kolom 14 berisi 2-4 tindakan mitigasi yang spesifik; kolom 15 dan 16 tepat "Perlu ditetapkan kepala unit". Periksa juga duplikasi: jangan mengusulkan dua risiko dengan peristiwa, proses, penyebab, dan dampak yang pada dasarnya sama. Jika dua risiko berdekatan, jelaskan batas proses/peristiwanya agar berbeda. Jangan menggeser nilai ke kolom lain.`;
  $('promptBox').textContent=promptText;toast('Prompt AI berhasil dibuat.');
 }
-async function copyPrompt(){if(!promptText)return toast('Klik Generate Prompt AI dahulu.');try{await navigator.clipboard.writeText(promptText);toast('Prompt disalin. Tempel ke ChatGPT.')}catch(e){let r=document.createRange();r.selectNodeContents($('promptBox'));let s=window.getSelection();s.removeAllRanges();s.addRange(r);toast('Teks prompt dipilih. Tekan Ctrl+C.')}}
+async function copyPrompt(){if(!promptText)return toast('Klik Generate Prompt AI dahulu.');try{await navigator.clipboard.writeText(promptText);toast('Prompt disalin. Tempel ke AI.')}catch(e){let r=document.createRange();r.selectNodeContents($('promptBox'));let s=window.getSelection();s.removeAllRanges();s.addRange(r);toast('Teks prompt dipilih. Tekan Ctrl+C.')}}
 function parseLine(line){
  const raw=String(line??'').trim();
  if(!raw)return null;
  // TSV is preferred. Preserve empty cells between consecutive tabs.
  if(raw.includes('\t'))return raw.split('\t').map(x=>x.trim());
- // Accept Markdown tables copied from ChatGPT.
+ // Accept Markdown tables copied from AI.
  if(raw.startsWith('|') && raw.endsWith('|')){
   return raw.slice(1,-1).split('|').map(x=>x.trim().replace(/^`|`$/g,''));
  }
@@ -251,7 +251,11 @@ function exportExcel(){
  const safeUnit=unit.replace(/[^a-z0-9_-]/gi,'_');
  const escXml=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
  const cols=[5,14,34,17,32,16,30,30,24,11,11,14,15,32,22,18];
- const data=source.filter(r=>String(r.statement||'').trim()).map((r,i)=>{
+ const sortedSource=source.filter(r=>String(r.statement||'').trim()).slice().sort((a,b)=>{
+   const scoreOf=r=>{const l=Number(r.likelihood),im=Number(r.impact);return Number.isInteger(l)&&l>=1&&l<=5&&Number.isInteger(im)&&im>=1&&im<=5?l*im:-1};
+   return scoreOf(b)-scoreOf(a);
+ });
+ const data=sortedSource.map((r,i)=>{
    const l=Number(r.likelihood), im=Number(r.impact), assessed=Number.isInteger(l)&&l>=1&&l<=5&&Number.isInteger(im)&&im>=1&&im<=5;
    const score=assessed?l*im:'Belum dihitung';
    const val=(x,fb)=>String(x??'').trim()||fb;
@@ -336,8 +340,7 @@ function exportExcel(){
 }
 
 function download(blob,name){let a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
-function backup(){download(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),'Risk_Unit_Builder_Backup.json')}
-$('unitName').addEventListener('change',switchUnitContext);$('generatePromptBtn').onclick=makePrompt;$('copyPromptBtn').onclick=copyPrompt;$('importAiBtn').onclick=importAI;$('addRowBtn').onclick=addManual;$('saveSettingsBtn').onclick=saveSettings;$('exportBtn').onclick=exportExcel;$('backupBtn').onclick=backup;
+$('unitName').addEventListener('change',switchUnitContext);$('generatePromptBtn').onclick=makePrompt;$('copyPromptBtn').onclick=copyPrompt;$('importAiBtn').onclick=importAI;$('addRowBtn').onclick=addManual;$('saveSettingsBtn').onclick=saveSettings;$('exportBtn').onclick=exportExcel;
 loadContext();
 })();
 </script></body></html>
